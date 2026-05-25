@@ -1,0 +1,14 @@
+{
+  "name": "leo",
+  "owner": {
+    "name": "Your Team",
+    "url": "https://github.com/leogoo/leo"
+  },
+  "plugins": [
+    {
+      "name": "api-to-frontend",
+      "source": "./skills/api-to-frontend",
+      "description": "Generate TypeScript types and mock data files from backend API documentation."
+    }
+  ]
+}
