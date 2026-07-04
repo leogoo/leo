@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "leo-prd": {
+      "command": "node",
+      "args": ["mcp/prd-server/index.mjs"]
+    }
+  }
+}

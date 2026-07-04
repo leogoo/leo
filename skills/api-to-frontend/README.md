@@ -34,6 +34,16 @@ src/service/position/                  # 已存在的模块
 
 **不生成 hook** —— 团队不为单接口建 hook，数据请求在业务组件中按需调用。
 
+## 输入形态
+
+- **内联文档**：Swagger / 表格 / 字段列表 / 口头描述
+- **只有 yapi 链接**：需求文档里贴了一个或多个 yapi 接口链接（没有内联定义）时，
+  先用 `scripts/yapi-fetch.mjs` 把链接批量拉成定义，再走正常流程：
+  - 直接传链接或裸接口 id：`node scripts/yapi-fetch.mjs "<链接>" ...`
+  - 从整篇文档抽链接：`cat 需求.md | node scripts/yapi-fetch.mjs --extract`
+  - 需配 `YAPI_BASE_URL`/`YAPI_TOKEN`（多项目用 `YAPI_TOKENS` 映射）；未配置时回落到 `scripts/fixtures/`
+  - 分类链接会列出接口供勾选；项目级链接 / 拉取失败会标红，请人工补内容，不臆测字段
+
 ## 单接口 vs 多接口
 
 - **单接口**：直接生成三件套
@@ -66,7 +76,9 @@ api-to-frontend/
 │   ├── types.template.ts          # 类型模板
 │   └── mock.template.ts           # mock 模板（含随机游走价格）
 └── scripts/
-    └── validate-output.mjs        # 生成结果校验脚本
+    ├── validate-output.mjs        # 生成结果校验脚本
+    ├── yapi-fetch.mjs             # 从 yapi 链接/id 批量拉取接口定义
+    └── fixtures/                  # 离线回落样本（yapi 原始结构）
 ```
 
 ## 校验脚本能拦什么

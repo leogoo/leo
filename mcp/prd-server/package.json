@@ -1,0 +1,10 @@
+{
+  "name": "leo-prd-mcp",
+  "version": "0.1.0",
+  "description": "PRD 业务规则索引 MCP server — 常驻内存，按需查询，增量索引",
+  "type": "module",
+  "main": "index.mjs",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  }
+}

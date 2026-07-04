@@ -1,0 +1,13 @@
+{
+  "_id": 1001,
+  "title": "获取持仓列表",
+  "method": "GET",
+  "path": "/position/list",
+  "req_params": [],
+  "req_query": [
+    { "name": "symbol", "required": "0", "desc": "交易对，可空表示全部" }
+  ],
+  "req_body_other": "",
+  "res_body_type": "json",
+  "res_body": "{\"type\":\"object\",\"properties\":{\"code\":{\"type\":\"number\"},\"data\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"symbol\":{\"type\":\"string\"},\"avgPrice\":{\"type\":\"string\",\"description\":\"开仓均价\"},\"qty\":{\"type\":\"string\",\"description\":\"持仓数量\"},\"pnl\":{\"type\":\"string\",\"description\":\"未实现盈亏\"},\"side\":{\"type\":\"string\",\"enum\":[\"LONG\",\"SHORT\"],\"description\":\"持仓方向\"},\"timestamp\":{\"type\":\"number\",\"description\":\"更新时间(ms)\"}},\"required\":[\"symbol\",\"avgPrice\",\"qty\",\"pnl\",\"side\",\"timestamp\"]}}}}"
+}

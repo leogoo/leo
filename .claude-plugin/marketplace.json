@@ -1,14 +1,14 @@
 {
-  "name": "leo",
+  "name": "leo-ai-kit",
   "owner": {
-    "name": "Your Team",
+    "name": "ike",
     "url": "https://github.com/leogoo/leo"
   },
   "plugins": [
     {
-      "name": "api-to-frontend",
-      "source": "./skills/api-to-frontend",
-      "description": "Generate TypeScript types and mock data files from backend API documentation."
+      "name": "leo-ai-kit",
+      "source": "./",
+      "description": "交易前端对接全流程 copilot：api-to-frontend skill 生成对接代码（类型/请求/mock，支持 yapi 链接），配套确定性 hooks 护栏（写操作拦截 / axios 裸用拦截 / 生成校验 + 提交门禁）。评审由 CLAUDE.md 规则驱动。"
     }
   ]
 }

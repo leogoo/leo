@@ -1,0 +1,73 @@
+{
+  "lastUpdated": "2025-06-15",
+  "ruleCount": 5,
+  "rules": [
+    {
+      "ruleId": "prd-202503-liq-5.1",
+      "module": "清算",
+      "keywords": ["保证金率", "预警", "维持保证金率", "margin"],
+      "codePaths": ["src/formula/margin.ts", "src/utils/liquidation.ts"],
+      "ruleText": "保证金率低于 100% 时触发预警通知，但不触发强平",
+      "type": "阈值判定",
+      "verifiable": "marginRatio < 1.0 → 触发预警; marginRatio >= 1.0 → 不触发",
+      "boundary": "低于不含等于（PRD 有对照句：强平条件为保证金率 < 维持保证金率，预警和强平是不同阈值）",
+      "confidence": "high",
+      "previousVersion": "prd-202410-liq-3.2",
+      "source": "prd-202503-liq-v2.md",
+      "date": "2025-03-15"
+    },
+    {
+      "ruleId": "prd-202503-liq-5.2",
+      "module": "清算",
+      "keywords": ["强平", "维持保证金率", "清算", "liquidation"],
+      "codePaths": ["src/formula/margin.ts", "src/utils/liquidation.ts"],
+      "ruleText": "强平触发条件为保证金率 < 维持保证金率",
+      "type": "阈值判定",
+      "verifiable": "marginRatio < maintenanceMarginRate → 强平触发",
+      "confidence": "high",
+      "previousVersion": null,
+      "source": "prd-202503-liq-v2.md",
+      "date": "2025-03-15"
+    },
+    {
+      "ruleId": "prd-202503-liq-5.3",
+      "module": "清算",
+      "keywords": ["数量", "零", "保证金计算", "空值", "qty"],
+      "codePaths": ["src/formula/margin.ts"],
+      "ruleText": "数量为 0 时，视为无效仓位，不参与保证金计算",
+      "type": "空值守卫",
+      "verifiable": "qty === 0 → 跳过计算，返回 null; qty > 0 → 正常计算",
+      "confidence": "high",
+      "previousVersion": "prd-202410-liq-4.1",
+      "source": "prd-202503-liq-v2.md",
+      "date": "2025-03-15"
+    },
+    {
+      "ruleId": "prd-202502-pnl-2.1",
+      "module": "盈亏",
+      "keywords": ["盈亏", "pnl", "方向", "多头", "空头", "持仓"],
+      "codePaths": ["src/formula/pnl.ts"],
+      "ruleText": "多头盈亏 = (当前价 - 开仓均价) × 数量；空头盈亏 = (开仓均价 - 当前价) × 数量",
+      "type": "公式一致性",
+      "verifiable": "LONG: pnl = (markPrice - avgPrice) * qty; SHORT: pnl = (avgPrice - markPrice) * qty",
+      "confidence": "high",
+      "previousVersion": null,
+      "source": "prd-202502-pnl-v1.md",
+      "date": "2025-02-10"
+    },
+    {
+      "ruleId": "prd-202410-liq-4.1",
+      "module": "清算",
+      "keywords": ["数量", "零", "保证金计算", "空值", "qty"],
+      "codePaths": ["src/formula/margin.ts"],
+      "ruleText": "数量为 0 时返回 0（参与计算但不影响总额）",
+      "type": "空值守卫",
+      "verifiable": "qty === 0 → 返回 0",
+      "confidence": "high",
+      "previousVersion": null,
+      "source": "prd-202410-liq-v1.md",
+      "date": "2024-10-20",
+      "supersededBy": "prd-202503-liq-5.3"
+    }
+  ]
+}

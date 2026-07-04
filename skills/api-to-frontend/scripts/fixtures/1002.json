@@ -1,0 +1,12 @@
+{
+  "_id": 1002,
+  "title": "平仓",
+  "method": "POST",
+  "path": "/position/close",
+  "req_params": [],
+  "req_query": [],
+  "req_body_type": "json",
+  "req_body_other": "{\"type\":\"object\",\"required\":[\"symbol\",\"qty\"],\"properties\":{\"symbol\":{\"type\":\"string\",\"description\":\"交易对\"},\"qty\":{\"type\":\"string\",\"description\":\"平仓数量\"},\"side\":{\"type\":\"string\",\"enum\":[\"LONG\",\"SHORT\"],\"description\":\"平仓方向\"}}}",
+  "res_body_type": "json",
+  "res_body": "{\"type\":\"object\",\"properties\":{\"code\":{\"type\":\"number\"},\"data\":{\"type\":\"object\",\"properties\":{\"orderId\":{\"type\":\"string\",\"description\":\"平仓委托单号\"}}}}}"
+}

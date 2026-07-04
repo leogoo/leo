@@ -1,0 +1,12 @@
+{
+  "name": "leo-ai-kit",
+  "version": "0.1.0",
+  "description": "交易前端对接全流程 copilot：api-to-frontend skill 生成对接代码 + review skill 两层评审编排 + 确定性 hooks 护栏 + PRD 业务规则索引 MCP。",
+  "author": {
+    "name": "ike"
+  },
+  "keywords": ["frontend", "trading", "api", "typescript", "yapi", "mock", "prd", "review"],
+  "license": "MIT",
+  "hooks": "./hooks/hooks.json",
+  "mcpServers": "./.mcp.json"
+}
